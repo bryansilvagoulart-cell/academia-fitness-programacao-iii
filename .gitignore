@@ -1,0 +1,15 @@
+.vs/
+bin/
+obj/
+
+**/bin/
+**/obj/
+
+*.user
+*.suo
+*.cache
+*.log
+
+*.db
+*.sqlite
+*.sqlite3

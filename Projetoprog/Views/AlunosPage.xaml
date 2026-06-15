@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Projetoprog.Views.AlunosPage"
+    Title="Alunos"
+    BackgroundColor="#F3F4F6">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="12">
+
+            <Frame
+                    BackgroundColor="White"
+                    CornerRadius="18"
+                    Padding="20"
+                    HasShadow="True">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                Text="Cadastro de Alunos"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#111827"
+                HorizontalOptions="Center" />
+
+                    <Label
+                Text="Preencha os dados do aluno"
+                FontSize="14"
+                TextColor="#6B7280"
+                HorizontalOptions="Center" />
+
+                    <Entry
+                x:Name="NomeEntry"
+                Placeholder="Nome do aluno" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry
+                    x:Name="IdadeEntry"
+                    Placeholder="Idade"
+                    Keyboard="Numeric" />
+
+                        <Entry
+                    Grid.Column="1"
+                    x:Name="PesoEntry"
+                    Placeholder="Peso"
+                    Keyboard="Numeric" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry
+                    x:Name="AlturaEntry"
+                    Placeholder="Altura"
+                    Keyboard="Numeric" />
+
+                        <Entry
+                    Grid.Column="1"
+                    x:Name="TelefoneEntry"
+                    Placeholder="Telefone" />
+                    </Grid>
+
+                    <Button
+                Text="Selecionar Foto"
+                Clicked="OnSelecionarFotoClicked"
+                BackgroundColor="#374151"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="48" />
+
+                <Frame
+                    Padding="0"
+                    CornerRadius="70"
+                    HeightRequest="140"
+                    WidthRequest="140"
+                    HorizontalOptions="Center"
+                    BorderColor="#D1D5DB">
+
+                                        <Image
+                        x:Name="FotoAluno"
+                        Aspect="AspectFill" />
+
+                </Frame>
+
+                    <Button
+                Text="Salvar Aluno"
+                Clicked="OnSalvarClicked"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="52" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,15" />
+
+            <Frame
+            BackgroundColor="White"
+            CornerRadius="16"
+            Padding="15"
+            HasShadow="True">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+            Text="Pesquisar Aluno"
+            FontAttributes="Bold"
+            FontSize="18" />
+
+                    <Entry
+            x:Name="PesquisaEntry"
+            Placeholder="Digite o nome do aluno" />
+
+                    <Button
+            Text="Pesquisar"
+            Clicked="OnPesquisarClicked"
+            BackgroundColor="#7C3AED"
+            TextColor="White"
+            CornerRadius="12" />
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <CollectionView x:Name="AlunosCollection">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5" Padding="10" BorderColor="LightGray">
+                            <VerticalStackLayout Spacing="8">
+
+                                <Image
+                                    Source="{Binding Foto}"
+                                    HeightRequest="100"
+                                    WidthRequest="100"
+                                    Aspect="AspectFill"
+                                    HorizontalOptions="Center" />
+
+                                <Label
+                                    Text="{Binding Nome}"
+                                    FontSize="20"
+                                    FontAttributes="Bold"
+                                    HorizontalOptions="Center" />
+
+                                <Label
+                                    Text="{Binding Idade, StringFormat='Idade: {0} anos'}"
+                                    HorizontalOptions="Center" />
+
+                                <Label
+                                    Text="{Binding Telefone, StringFormat='Telefone: {0}'}"
+                                    HorizontalOptions="Center" />
+
+                                <Label
+                                    Text="{Binding Peso, StringFormat='Peso: {0} kg'}"
+                                    HorizontalOptions="Center" />
+
+                                <Label
+                                    Text="{Binding Altura, StringFormat='Altura: {0} m'}"
+                                    HorizontalOptions="Center" />
+
+                                <HorizontalStackLayout
+                                    HorizontalOptions="Center"
+                                    Spacing="10">
+
+                                    <Button
+                                        Text="Editar"
+                                        BackgroundColor="#2563EB"
+                                        TextColor="White"
+                                        Clicked="OnEditarClicked"
+                                        CommandParameter="{Binding Id}" />
+
+                                    <Button
+                                        Text="Excluir"
+                                        BackgroundColor="#DC2626"
+                                        TextColor="White"
+                                        Clicked="OnExcluirClicked"
+                                        CommandParameter="{Binding Id}" />
+
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
